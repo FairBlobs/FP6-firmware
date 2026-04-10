@@ -55,6 +55,7 @@ loopdev=$(sudo losetup --read-only --find --show "$tmpdir"/super.raw.img)
 sudo dmsetup create --concise "$(sudo parse-android-dynparts "$loopdev")"
 
 sudo mount -o ro /dev/mapper/dynpart-vendor_a "$mount"
+cp "$mount"/firmware/aw882xx_acf.bin .
 cp "$mount"/firmware/{gen80300_gmu.bin,gen80300_sqe.fw,gen80300_zap.mbn} .
 cp "$mount"/firmware/vpu20_2v.mbn .
 cp -r "$mount"/etc/acdbdata hexagonfs/acdb
